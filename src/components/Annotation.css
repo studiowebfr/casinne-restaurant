@@ -1,0 +1,29 @@
+.annotation {
+  position: relative;
+  display: inline-block;
+  transform: rotate(var(--annotation-tilt));
+  padding-block-end: 0.6em;
+}
+
+.annotation__text {
+  position: relative;
+  z-index: var(--z-annotation);
+  white-space: nowrap;
+}
+
+.annotation__stroke {
+  position: absolute;
+  left: -4%;
+  bottom: -0.15em;
+  width: 108%;
+  height: 0.9em;
+  overflow: visible;
+}
+
+.annotation__stroke path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,113 @@
+/* Primitives partagées : container, grille de marge, focus, accessibilité, utilitaires de performance */
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Colonne de marge du concept "carnet" — desktop uniquement, cf. docs/DESIGN.md §4 */
+.margin-grid {
+  display: grid;
+  grid-template-columns: var(--margin-col-width) 1fr;
+  column-gap: var(--space-md);
+}
+
+@media (max-width: 63.99em) {
+  .margin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .margin-grid__rail {
+    display: none;
+  }
+}
+
+.margin-grid__rail {
+  position: relative;
+  border-right: 1px solid var(--color-border);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+
+.section--dark {
+  background: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+/*
+ * Utilitaire content-visibility, volontairement non appliqué pour l'instant : toutes les
+ * sections initialisent leur ScrollTrigger dès le montage (§9), y compris celles très bas
+ * dans la page, et content-visibility:auto peut fausser les mesures de position tant que
+ * l'élément n'a jamais été rendu au moins une fois. Le budget JS (§9) est déjà tenu sans ce
+ * levier ; il reste disponible pour une future section purement statique, sans ScrollTrigger.
+ */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1200px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: var(--z-skip-link);
+  padding: var(--space-2xs) var(--space-sm);
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-150%);
+  transition: transform var(--duration-base) var(--ease-signature);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Le curseur personnalisé ne doit jamais remplacer l'indicateur de focus clavier (§11 du brief) :
+   focus-visible reste géré nativement, avec un style renforcé et cohérent avec la palette. */
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Dès qu'une navigation clavier est détectée (classe posée en JS), le curseur personnalisé
+   s'efface — voir src/components/Cursor. */
+[data-input-mode='keyboard'] .cursor {
+  display: none;
+}
+
+::selection {
+  background: var(--color-olive-tint);
+  color: var(--color-brun);
+}

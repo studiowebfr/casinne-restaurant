@@ -1,0 +1,68 @@
+.reservation {
+  background: var(--color-bg-alt);
+}
+
+.reservation__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-lg);
+}
+
+.reservation__title {
+  font-size: var(--fs-display-hero);
+  line-height: var(--lh-display);
+  max-width: 18ch;
+}
+
+.reservation__cta {
+  min-height: 3.25rem;
+  padding-inline: var(--space-xl);
+  font-size: var(--fs-body);
+}
+
+.reservation__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--fs-body);
+}
+
+.reservation__address,
+.reservation__phone,
+.reservation__email {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-signature);
+}
+
+.reservation__address:hover,
+.reservation__phone:hover,
+.reservation__email:hover {
+  text-decoration-color: currentColor;
+}
+
+.reservation__hours {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin-top: var(--space-2xs);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+}
+
+.reservation__hours li {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.reservation__practical {
+  margin-top: var(--space-2xs);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+  max-width: 40ch;
+}

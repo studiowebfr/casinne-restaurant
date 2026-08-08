@@ -1,0 +1,59 @@
+.produit__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 56rem;
+}
+
+.produit__composition {
+  position: relative;
+  min-height: clamp(24rem, 20rem + 22vw, 42rem);
+  margin-inline: 0;
+}
+
+.produit__layer {
+  position: absolute;
+}
+
+.produit__layer--back {
+  inset: 0 12% 8% 0;
+}
+
+.produit__layer--mid {
+  width: 44%;
+  bottom: -8%;
+  left: 4%;
+  box-shadow: var(--shadow-card);
+}
+
+.produit__layer--front {
+  width: 30%;
+  top: -6%;
+  right: 2%;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 47.99em) {
+  .produit__composition {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .produit__layer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+}
+
+.produit__pivot {
+  font-size: var(--fs-display-sm);
+  font-style: italic;
+}
+
+.produit__text {
+  font-size: var(--fs-body-lg);
+  max-width: 48ch;
+}

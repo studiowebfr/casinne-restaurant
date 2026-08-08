@@ -1,0 +1,15 @@
+.intro__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 44rem;
+}
+
+.intro__text {
+  font-size: var(--fs-display-sm);
+  line-height: 1.35;
+}
+
+.margin-grid__rail {
+  padding-top: var(--space-xs);
+}

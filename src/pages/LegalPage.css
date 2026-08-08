@@ -1,0 +1,25 @@
+.legal-page {
+  padding-block: calc(var(--space-2xl) + 3rem) var(--space-2xl);
+  max-width: 65ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.legal-page h1 {
+  font-size: var(--fs-display-md);
+}
+
+.legal-page section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.legal-page h2 {
+  font-size: var(--fs-display-sm);
+}
+
+.legal-page p {
+  line-height: var(--lh-body);
+}

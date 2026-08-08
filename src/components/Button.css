@@ -1,0 +1,62 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-nav);
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature),
+    border-color var(--duration-fast) var(--ease-signature);
+}
+
+.btn--primary {
+  background: var(--color-brun);
+  color: var(--color-ivoire);
+  border-color: var(--color-brun);
+}
+
+.btn--primary:hover {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: inherit;
+  padding-inline: var(--space-2xs);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-signature);
+}
+
+.btn--ghost:hover {
+  text-decoration-color: currentColor;
+}
+
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

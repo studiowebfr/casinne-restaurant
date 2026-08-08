@@ -1,0 +1,118 @@
+.footer {
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  padding-block: var(--space-xl) var(--space-lg);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 48em) {
+  .footer__inner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.footer__brand {
+  font-size: var(--fs-display-sm);
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--space-2xs);
+}
+
+.footer__address {
+  font-style: normal;
+  line-height: var(--lh-tight);
+}
+
+.footer__link {
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-signature);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.footer__todo {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.footer__heading {
+  margin-top: var(--space-2xs);
+}
+
+.footer__heading--legal {
+  margin-top: var(--space-sm);
+}
+
+.footer__hours {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  font-size: var(--fs-body-sm);
+}
+
+.footer__hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.footer__socials {
+  display: flex;
+  gap: var(--space-sm);
+  margin-block: var(--space-2xs) var(--space-sm);
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  margin-inline-start: calc(var(--space-2xs) * -1);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  transition:
+    border-color var(--duration-fast) var(--ease-signature),
+    color var(--duration-fast) var(--ease-signature);
+}
+
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  font-size: var(--fs-body-sm);
+}
+
+.footer__bottom {
+  padding-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}

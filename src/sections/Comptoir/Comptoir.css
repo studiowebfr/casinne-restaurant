@@ -1,0 +1,94 @@
+.comptoir--pinned .comptoir__scroll-wrapper {
+  position: relative;
+  height: 280vh;
+}
+
+.comptoir__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.comptoir__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.comptoir--stacked .comptoir__inner {
+  grid-template-columns: 1fr;
+}
+
+.comptoir__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 32rem;
+}
+
+.comptoir__title {
+  font-size: var(--fs-display-lg);
+}
+
+.comptoir__text {
+  font-size: var(--fs-body-lg);
+}
+
+.comptoir__glass {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-width: 26rem;
+  justify-self: center;
+}
+
+.comptoir__layer {
+  position: absolute;
+}
+
+.comptoir__layer .illustration {
+  border-radius: var(--radius-md);
+}
+
+.comptoir__layer--verre {
+  inset: 8% 15% 4% 15%;
+  z-index: 1;
+}
+
+.comptoir__layer--glace {
+  width: 46%;
+  bottom: 18%;
+  left: 27%;
+  z-index: 2;
+}
+
+.comptoir__layer--agrume {
+  width: 30%;
+  top: 4%;
+  right: 8%;
+  z-index: 3;
+}
+
+.comptoir__layer--herbe {
+  width: 26%;
+  top: 0;
+  left: 12%;
+  z-index: 4;
+}
+
+.comptoir__layer--texture {
+  inset: 0;
+  z-index: 5;
+  mix-blend-mode: soft-light;
+}
+
+@media (max-width: 63.99em) {
+  .comptoir__glass {
+    margin-top: var(--space-lg);
+  }
+}

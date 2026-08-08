@@ -1,0 +1,24 @@
+.cave {
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+}
+
+.cave__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 40rem;
+}
+
+.cave__title {
+  font-size: var(--fs-display-xl);
+}
+
+.cave__eyebrow {
+  color: color-mix(in srgb, var(--color-ivoire) 75%, transparent);
+}
+
+.cave__text {
+  font-size: var(--fs-body-lg);
+  color: color-mix(in srgb, var(--color-ivoire) 92%, transparent);
+}

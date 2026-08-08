@@ -1,0 +1,99 @@
+.tete-au-pied--pinned .tete-au-pied__scroll-wrapper {
+  position: relative;
+  height: 350vh;
+}
+
+.tete-au-pied__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+}
+
+.tete-au-pied__stack {
+  position: absolute;
+  inset: 0;
+}
+
+.tete-au-pied__mask {
+  position: absolute;
+  inset: 0;
+}
+
+.tete-au-pied__mask .illustration {
+  height: 100%;
+}
+
+.tete-au-pied__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-noir) 75%, transparent) 0%,
+    transparent 35%,
+    color-mix(in srgb, var(--color-noir) 55%, transparent) 100%
+  );
+}
+
+/* Titre géant : cible directement 14–18vw sur desktop, comme demandé au §4/§6 du brief */
+.tete-au-pied__title {
+  position: relative;
+  z-index: 1;
+  max-width: 90%;
+  padding-block-start: var(--space-xl);
+  padding-inline-start: var(--container-padding);
+  font-size: clamp(3.5rem, 15vw, 18rem);
+  line-height: 0.92;
+}
+
+.tete-au-pied__counter {
+  position: absolute;
+  right: var(--container-padding);
+  bottom: var(--space-lg);
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3xs);
+  font-family: var(--font-body);
+}
+
+.tete-au-pied__counter-index {
+  font-size: var(--fs-display-sm);
+  font-family: var(--font-display);
+}
+
+.tete-au-pied__counter-sep {
+  color: color-mix(in srgb, var(--color-ivoire) 55%, transparent);
+}
+
+.tete-au-pied__counter-label {
+  margin-inline-start: var(--space-2xs);
+  font-size: var(--fs-body-sm);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Variante mobile / reduced-motion : pas de pin, empilement vertical simple */
+.tete-au-pied--stacked {
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+}
+
+.tete-au-pied__title--stacked {
+  font-size: clamp(3rem, 12vw, 7rem);
+  line-height: 0.95;
+  margin-bottom: var(--space-lg);
+}
+
+.tete-au-pied__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.tete-au-pied__block-label {
+  margin-top: var(--space-2xs);
+  color: color-mix(in srgb, var(--color-ivoire) 85%, transparent);
+}

@@ -1,0 +1,82 @@
+.cuisine--pinned .cuisine__scroll-wrapper {
+  position: relative;
+  height: 500vh;
+}
+
+.cuisine__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+}
+
+.cuisine__backgrounds {
+  position: absolute;
+  inset: 0;
+}
+
+.cuisine__bg-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cuisine__bg-layer .illustration {
+  height: 100%;
+}
+
+.cuisine__scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-noir) 65%, transparent);
+}
+
+.cuisine__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.cuisine__eyebrow {
+  color: color-mix(in srgb, var(--color-ivoire) 80%, transparent);
+}
+
+.cuisine__verbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-md);
+  font-size: var(--fs-display-lg);
+  line-height: var(--lh-heading);
+}
+
+.cuisine__verb {
+  display: inline-block;
+}
+
+.cuisine__pivot {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-display-sm);
+  color: color-mix(in srgb, var(--color-ivoire) 90%, transparent);
+}
+
+.cuisine--stacked {
+  background: var(--color-noir);
+  color: var(--color-ivoire);
+}
+
+.cuisine__verbs--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+}

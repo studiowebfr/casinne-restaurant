@@ -1,0 +1,47 @@
+.experience {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--color-ivoire);
+  isolation: isolate;
+}
+
+.experience__image {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+
+.experience__image .illustration {
+  height: 100%;
+}
+
+.experience__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-scrim-strong) 0%,
+    transparent 60%
+  );
+}
+
+.experience__content {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 40rem;
+}
+
+.experience__title {
+  font-size: var(--fs-display-lg);
+}
+
+.experience__text {
+  font-size: var(--fs-body-lg);
+}

@@ -1,0 +1,8 @@
+.parallax-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-image__inner {
+  width: 100%;
+}
