@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap: à décommenter avec l'URL absolue une fois le site déployé
-# Sitemap: https://[[À COMPLÉTER : domaine de déploiement]]/sitemap.xml
+Sitemap: https://studiowebfr.github.io/casinne-restaurant/sitemap.xml

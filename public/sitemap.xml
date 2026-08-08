@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Remplacer [[À COMPLÉTER : domaine de déploiement]] par le domaine réel avant mise en production. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://[[À COMPLÉTER : domaine de déploiement]]/</loc>
+    <loc>https://studiowebfr.github.io/casinne-restaurant/</loc>
   </url>
   <url>
-    <loc>https://[[À COMPLÉTER : domaine de déploiement]]/mentions-legales</loc>
+    <loc>https://studiowebfr.github.io/casinne-restaurant/mentions-legales</loc>
   </url>
   <url>
-    <loc>https://[[À COMPLÉTER : domaine de déploiement]]/confidentialite</loc>
+    <loc>https://studiowebfr.github.io/casinne-restaurant/confidentialite</loc>
   </url>
 </urlset>

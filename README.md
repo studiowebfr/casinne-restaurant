@@ -30,14 +30,26 @@ npm run lint     # oxlint
 - **Navigation / ancres** → `src/data/sections.ts`.
 - **SEO** → balises meta, Open Graph et JSON-LD `Restaurant` dans `index.html` (voir note ci-dessous sur leur synchronisation avec `restaurant.ts`).
 
-## Déploiement (Netlify ou Vercel)
+## Déploiement
 
-- **Build command** : `npm run build`
-- **Output directory** : `dist`
-- **Redirections SPA** (nécessaires pour que `/mentions-legales` et `/confidentialite` fonctionnent en rechargement direct, react-router-dom étant en mode navigateur) :
-  - Netlify : créer `public/_redirects` avec `/* /index.html 200`
-  - Vercel : ajouter un `vercel.json` avec une règle `rewrites` vers `/index.html`
-- Avant de déployer : remplacer le domaine `[[À COMPLÉTER : domaine de déploiement]]` dans `public/robots.txt` et `public/sitemap.xml`, et décommenter la ligne `Sitemap:` de `robots.txt`.
+**En ligne actuellement (GitHub Pages)** : https://studiowebfr.github.io/casinne-restaurant/
+Dépôt : https://github.com/studiowebfr/casinne-restaurant
+
+Déploiement automatique via `.github/workflows/deploy.yml` : chaque push sur `main` build le
+site et le publie sur GitHub Pages (Actions → `actions/deploy-pages`). Comme GitHub Pages n'a
+pas de rewrites côté serveur, le fallback SPA se fait en copiant `dist/index.html` vers
+`dist/404.html` pendant le build — c'est ce qui permet à `/mentions-legales` de fonctionner en
+lien direct (la requête du document renvoie un 404 HTTP, normal pour cette technique, mais le
+contenu servi est le bon et s'affiche correctement).
+
+`vite.config.ts` sert le site sous `/casinne-restaurant/` uniquement en build (`base` conditionné
+sur `command === 'build'`) — le dev server reste sur `/`. Pour déployer ailleurs :
+
+- **Netlify ou Vercel** : remettre `base: '/'` dans `vite.config.ts` (site à la racine du domaine).
+  - Build command : `npm run build` · Output directory : `dist`
+  - Redirections SPA déjà prêtes : `public/_redirects` (Netlify) et `vercel.json` (Vercel)
+- **Domaine propre** : penser à mettre à jour `public/robots.txt`, `public/sitemap.xml` et le
+  `<link rel="canonical">`/`og:url` dans `index.html` avec la nouvelle URL.
 
 ## SEO — note sur les données structurées
 
